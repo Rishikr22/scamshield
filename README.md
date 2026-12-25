@@ -1,6 +1,6 @@
 # ScamShield
 
-[Check a link online](https://scamshield-check.rationalazure64.chatgpt.site) · [Download the Chrome extension](https://scamshield-check.rationalazure64.chatgpt.site/ScamShield.zip)
+[Check a link online](https://rishikr22.github.io/scamshield/) · [Download the Chrome extension](https://rishikr22.github.io/scamshield/ScamShield.zip)
 
 ScamShield checks a pasted web address or a QR image in your browser without visiting the destination. The Chrome extension also checks the current tab and offers optional toolbar warnings.
 

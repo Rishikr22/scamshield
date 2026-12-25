@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>ScamShield</title>
+  <link rel="stylesheet" href="style.css" />
+  <header><img src="icons/48.png" width="34" alt="" />ScamShield</header>
+  <main>
+    <form>
+      <input
+        id="link"
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="16384"
+        required
+      /><button id="go"></button>
+    </form>
+    <nav>
+      <button id="tab"></button><button id="qr"></button
+      ><input
+        hidden
+        type="file"
+        id="file"
+        accept="image/png,image/jpeg,image/webp"
+      />
+    </nav>
+    <section aria-live="polite">
+      <small id="source"></small><strong id="host" dir="ltr"></strong>
+      <div><b id="state"></b><span id="points"></span></div>
+      <meter min="0" max="100" aria-label="Warning score"></meter>
+      <ul></ul>
+      <p id="note"></p>
+    </section>
+    <label><input type="checkbox" id="auto" /><span id="alerts"></span></label>
+    <footer id="privacy"></footer>
+  </main>
+  <script src="vendor/jsQR.js"></script>
+  <script src="check.js"></script>
+  <script src="ui.js"></script>
+</html>

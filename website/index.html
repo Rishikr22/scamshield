@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>ScamShield • Free link checker</title
+  ><link rel="icon" href="128.png" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f2f8f7;
+      color: #102b37;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    header,
+    main,
+    footer {
+      width: min(92%, 760px);
+      margin: auto;
+    }
+    header,
+    nav,
+    form,
+    section div,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header {
+      padding: 24px 0;
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -0.6px;
+    }
+    header button {
+      margin-left: auto;
+    }
+    main {
+      padding: 6vh 0;
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 62px);
+      line-height: 1.07;
+      letter-spacing: -0.055em;
+      margin: 0;
+    }
+    p,
+    footer {
+      color: #435b65;
+    }
+    article {
+      margin-top: 32px;
+      background: #102b37;
+      padding: clamp(16px, 4vw, 34px);
+      border-radius: 24px;
+      color: white;
+      box-shadow: 0 15px 36px #103b3715;
+    }
+    input,
+    button,
+    a {
+      font: inherit;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 17px;
+    }
+    button,
+    a {
+      cursor: pointer;
+      font-weight: 650;
+      color: #102b37;
+      background: #54e8bb;
+      text-decoration: none;
+    }
+    button:hover,
+    a:hover {
+      filter: brightness(0.94);
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+    }
+    nav {
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    nav button {
+      background: transparent;
+      color: inherit;
+      border: 1px solid #83999c;
+      padding: 7px 14px;
+      font-size: 15px;
+    }
+    section {
+      background: #fff;
+      padding: 20px;
+      color: #102b37;
+      border-radius: 14px;
+      margin-top: 22px;
+    }
+    strong {
+      display: block;
+      overflow-wrap: anywhere;
+      font-size: 21px;
+    }
+    section div {
+      justify-content: space-between;
+      color: var(--tone);
+      margin-top: 10px;
+    }
+    meter {
+      width: 100%;
+    }
+    meter::-webkit-meter-optimum-value {
+      background: var(--tone);
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+    footer {
+      border-top: 1px solid #b5cdca;
+      padding: 24px 0;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    details {
+      padding-top: 22px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+    }
+    small {
+      font-size: 14px;
+    }
+    li {
+      margin: 7px 0;
+    }
+    @media (max-width: 500px) {
+      form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      input {
+        flex: auto;
+      }
+      main {
+        padding: 3vh 0;
+      }
+    }
+  </style>
+  <header><img src="128.png" width="41" alt="" />ScamShield</header>
+  <main>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+    <article>
+      <form>
+        <input
+          id="link"
+          required
+          maxlength="16384"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="URL"
+        /><button id="go"></button>
+      </form>
+      <nav>
+        <button id="qr"></button><button id="example"></button
+        ><input
+          hidden
+          type="file"
+          id="file"
+          accept="image/png,image/jpeg,image/webp"
+        />
+      </nav>
+      <section hidden aria-live="polite">
+        <small id="source"></small><strong id="host" dir="ltr"></strong>
+        <div><b id="state"></b><span id="points"></span></div>
+        <meter min="0" max="100" aria-label="Warning score"></meter>
+        <ul></ul>
+        <p id="note"></p>
+      </section>
+    </article>
+    <details>
+      <summary id="how"></summary>
+      <p id="limits"></p>
+    </details>
+    <details>
+      <summary id="install"></summary>
+      <ol id="steps"></ol>
+    </details>
+  </main>
+  <footer>
+    <span>ScamShield · Chrome · v1.0.1</span
+    ><a download href="ScamShield.zip" id="download"></a>
+  </footer>
+  <script src="jsQR.js"></script>
+  <script src="check.js"></script>
+  <script src="ui.js"></script>
+</html>

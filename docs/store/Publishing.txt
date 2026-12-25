@@ -1,0 +1,16 @@
+ScamShield 1.0.1
+Upload ScamShield.zip as-is in the Chrome Web Store Developer Dashboard. Keep this release kit separate. Publish privacy.html at a public HTTPS URL and paste its address into the privacy tab. Supply your developer contact and complete the dashboard disclosures before review.
+
+Suggested description
+Check the address of your current page, paste a link before visiting, or select a QR image from your device. ScamShield explains clues like misleading @ signs, short links, installer files and brand-like domain names. Pin the extension and opt in to toolbar warnings for automatic checks. One exclamation mark indicates 25–59 points and two indicate 60–100. Lower scores can still have warnings in the popup.
+ScamShield uses local rules only. A score is not a probability or proof of safety. ScamShield does not inspect products, verify merchants, follow redirects, use a live threat database or block navigation. Both missed threats and false alarms are possible.
+
+Single purpose
+Help users recognize suspicious web addresses, including links encoded in QR images.
+activeTab allows a user-initiated check of the current page URL.
+Optional tabs permission enables URL checks on navigation for toolbar warnings.
+Remote code is not used. The QR decoder jsQR 1.4.0 is included locally under its bundled license.
+Privacy disclosures should describe local processing of URLs and selected QR images. There is no transmission or scan history.
+
+Test before submission in desktop Chrome
+Extract the extension ZIP and load the folder at chrome://extensions with Developer mode enabled. Pin the extension. Check a regular webpage. Paste http://paypal.verify-prize.example and expect 90/100. Check the included sample QR and expect example.org. Test toolbar alerts on a controlled test URL with and without the optional permission. Verify removal clears badges and startup restores them. Test a denied permission prompt as well. Check publisher branding and name availability.

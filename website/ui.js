@@ -38,7 +38,7 @@ function render() {
   );
   $("#state").textContent = !r
     ? ""
-    : ["No signs detected", "Check carefully", "High risk"][level];
+    : ["No URL rules triggered", "Check carefully", "High risk"][level];
   $("#points").textContent = r ? r.score + " / 100" : "";
   $("meter").style.display = r ? "block" : "none";
   $("meter").value = r?.score || 0;
@@ -54,6 +54,9 @@ function render() {
     : error
       ? "Try a clear PNG, JPEG or WebP under 8 MB."
       : "Open a web page or paste an HTTP or HTTPS link.";
+  $("#domain").hidden = !r;
+  $("#comparison").replaceChildren();
+  if (r && $("#domain").open && $("#expected").value.trim()) compareHost();
   $("section").scrollTop = 0;
 }
 let request = 0;
@@ -109,3 +112,46 @@ $("#link").oninput = () => {
   $("section").hidden = true;
 };
 render();
+
+function compareHost(event) {
+  if (event) event.preventDefault();
+  const checked = check(raw);
+  const out = $("#comparison");
+  if (!checked) return;
+  clearComparison();
+  const match = compareDestination(checked.host, $("#expected").value);
+  if (!match) {
+    out.textContent = "Enter just the website name, such as example.org.";
+    return;
+  }
+  const heading = document.createElement("b");
+  heading.textContent = match.same ? "Exact hostname match" :
+    match.sub ? "Different host under the entered name" : "Different hostname";
+  if (!match.same && checked.score < 60) {
+    $("#state").textContent = "Hostname differs";
+    $("section").style.setProperty("--tone", "#925100");
+  }
+  out.dataset.exact = String(match.same);
+  out.append(heading);
+  for (const [label, value] of [["Expected", match.expected], ["Link", checked.host]]) {
+    const line = document.createElement("span");
+    const address = document.createElement("bdi");
+    address.dir = "ltr";
+    address.textContent = value;
+    line.append(label, address);
+    out.append(line);
+  }
+  out.append(match.same ? "Only the hostname matches. The page, port and any redirects are unverified." :
+    "Use a trusted bookmark or type the address yourself. This check does not verify site ownership.");
+}
+$("#compare").onsubmit = compareHost;
+function clearComparison() {
+  $("#comparison").replaceChildren();
+  delete $("#comparison").dataset.exact;
+  const r = check(raw);
+  if (r && r.score < 60) {
+    $("#state").textContent = r.score ? "Check carefully" : "No URL rules triggered";
+    $("section").style.setProperty("--tone", r.score ? "#925100" : "#087561");
+  }
+}
+$("#expected").oninput = clearComparison;

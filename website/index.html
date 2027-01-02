@@ -154,6 +154,19 @@
         padding: 3vh 0;
       }
     }
+    #points { white-space: nowrap }
+    #compare { margin-top:10px;align-items:stretch }
+    #compare input { border:1px solid #a9bcc0; width:100%; }
+    #compare button { background:#173d49;color:#fff; }
+    #comparison:empty { display:none }
+    #comparison { background:#fff4e5;font-size:14px;padding:14px;border-radius:10px;overflow-wrap:anywhere }
+    #comparison[data-exact=true] { background:#ecf3f7 }
+    #comparison b { display:block;color:#102b37;margin-bottom:10px;font-size:16px }
+    #comparison span { display:grid;grid-template-columns:78px 1fr;gap:4px;margin:5px 0 }
+    #comparison span:last-of-type { margin-bottom:12px }
+    #comparison bdi { color:#102b37;font:600 14px/1.5 ui-monospace,monospace }
+    #domain { border-top:1px solid #deeaeb;margin-top:16px;padding-top:16px }
+    #domain summary { color:#135969; }
   </style>
   <header><img src="128.png" width="41" alt="" />ScamShield</header>
   <main>
@@ -185,6 +198,15 @@
         <meter min="0" max="100" aria-label="Warning score"></meter>
         <ul></ul>
         <p id="note"></p>
+        <details id="domain">
+          <summary>Is this the website you expected?</summary>
+          <p><label for="expected">Enter the hostname from a trusted source, such as a bookmark. Keep out any paths or private details.</label></p>
+          <form id="compare">
+            <input id="expected" placeholder="example.org" autocapitalize="none" autocomplete="off" spellcheck="false" dir="ltr" maxlength="300" required />
+            <button>Compare</button>
+          </form>
+          <p role="status" id="comparison"></p>
+        </details>
       </section>
     </article>
     <details>
@@ -202,5 +224,6 @@
   </footer>
   <script src="jsQR.js"></script>
   <script src="check.js"></script>
-  <script src="ui.js"></script>
+  <script src="destination.js"></script>
+  <script src="ui.js?v=compare1"></script>
 </html>
